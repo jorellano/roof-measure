@@ -15,69 +15,89 @@
   }
 })();
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 16 16 6l12 10v12H4z' fill='%231a73e8'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 16 16 6l12 10v12H4z' fill='%23ff8400'/%3E%3C/svg%3E">
 <style>
-  :root { --ink:#111; --soft:#6b6b6b; --line:#e6e6e6; --accent:#1f6feb; --bg:#fff; --warn:#9a5b00; --warnbg:#fff6e5; }
-  @media (prefers-color-scheme: dark) { :root { --ink:#f2f2f2; --soft:#a0a0a0; --line:#2c2c2c; --accent:#5b9dff; --bg:#0f0f0f; --warn:#ffcc80; --warnbg:#2a2110; } }
+  /* Roofy "Clean Slate" look: Inter, white, black pill buttons, orange accent. */
+  @font-face { font-family: "Inter"; src: url("fonts/Inter.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  :root { --ink:#111111; --soft:#5f5f5f; --soft2:#8f8f8f; --line:#e2e2e2; --line2:#eeeeee; --subtle:#f4f4f3; --accent:#ff8400; --accent-ink:#c25e00; --accent-subtle:#fff1e2; --bg:#ffffff; --warn:#8a4a00; --warnbg:#fff1e2; --font: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   * { box-sizing: border-box; }
-  html, body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-text-size-adjust:100%; }
-  main { max-width: 520px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 22px 48px; }
-  h1 { font-size: 22px; font-weight: 650; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .sub { color: var(--soft); margin: 0 0 26px; font-size: 15px; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.45 var(--font); -webkit-text-size-adjust:100%; -webkit-font-smoothing: antialiased; }
+  button, input { font-family: inherit; }
+  main { max-width: 540px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 22px 56px; }
+  h1 { font-size: 40px; line-height: 1.02; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.035em; }
+  h1 .dot { color: var(--accent); }
+  .sub { color: var(--soft); margin: 0 0 26px; font-size: 16px; }
+  .back { display:inline-flex; align-items:center; gap:4px; margin:0 0 18px; padding:7px 14px; border:1px solid var(--line); border-radius:9999px; font-size:14px; font-weight:600; color:var(--ink); text-decoration:none; background:#fff; }
+  .back:hover { border-color: var(--ink); }
   .field { display:flex; flex-direction:column; gap:12px; }
-  input[type=text] { width:100%; font-size:17px; padding:15px 16px; border:1px solid var(--line); border-radius:14px; background:transparent; color:var(--ink); outline:none; }
-  input[type=text]:focus { border-color: var(--accent); }
-  button.go { font-size:17px; font-weight:600; padding:15px; border:0; border-radius:14px; background:var(--accent); color:#fff; cursor:pointer; }
+  input[type=text] { width:100%; font-size:17px; padding:16px 18px; border:1px solid var(--line); border-radius:18px; background:#fff; color:var(--ink); outline:none; }
+  input[type=text]::placeholder { color: var(--soft2); }
+  input[type=text]:focus { border-color: var(--ink); box-shadow: 0 0 0 4px var(--accent-subtle); }
+  button.go { font-size:17px; font-weight:650; padding:16px; border:0; border-radius:9999px; background:var(--ink); color:#fff; cursor:pointer; letter-spacing:-0.01em; }
+  button.go:hover { background:#000; }
   button.go:disabled { opacity:.55; }
+  button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   #status { margin: 22px 0 0; color: var(--soft); font-size: 14px; min-height: 20px; }
   #status li { list-style: none; margin: 4px 0; }
   #status ul { padding: 0; margin: 0; }
-  .ok::before { content: "✓ "; color: var(--accent); }
+  .ok::before { content: "✓ "; color: var(--accent-ink); font-weight:700; }
   .wait::before { content: "… "; }
   .bad { color: var(--warn); }
   .bad::before { content: "– "; }
   #fail { display:none; margin-top: 18px; }
   #fail.on { display:block; }
   #result { display:none; margin-top: 30px; }
-  .addr { color: var(--soft); font-size: 14px; margin-bottom: 6px; }
-  .big { font-size: 64px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-  .big small { font-size: 20px; font-weight: 500; color: var(--soft); letter-spacing: 0; margin-left: 6px; }
-  .bigsub { color: var(--soft); font-size: 14px; margin-top: 8px; }
-  .row { display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 26px 0 8px; }
-  .row div { border-top: 1px solid var(--line); padding-top: 10px; }
-  .row b { display:block; font-size: 18px; font-weight: 650; }
+  .addr { color: var(--soft); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 8px; }
+  .big { font-size: 80px; font-weight: 700; letter-spacing: -0.045em; line-height: .95; }
+  .big small { font-size: 22px; font-weight: 600; color: var(--soft); letter-spacing: -0.01em; margin-left: 8px; }
+  .bigsub { color: var(--soft); font-size: 14px; margin-top: 10px; }
+  .bigsub b { color: var(--ink); font-weight: 650; }
+  .row { display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0 8px; }
+  .row div { background: var(--subtle); border-radius: 18px; padding: 12px 14px; }
+  .row b { display:block; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
   .row span { color: var(--soft); font-size: 12.5px; }
-  .label { font-size: 13px; color: var(--soft); margin: 24px 0 8px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--soft2); margin: 26px 0 10px; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
-  .chips button { font-size: 14px; padding: 8px 13px; border-radius: 999px; border:1px solid var(--line); background: transparent; color: var(--ink); cursor:pointer; }
-  .chips button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .note { margin-top: 22px; padding: 12px 14px; border-radius: 12px; font-size: 14px; background: var(--warnbg); color: var(--warn); }
-  .note.good { background: transparent; border: 1px solid var(--line); color: var(--soft); }
-  #r-svg svg { display:block; width:100%; height:auto; margin-top: 18px; }
-  #map-wrap { margin: 18px -22px 0; width: calc(100% + 44px); }
-  #map { height: 300px; width: 100%; background: #cfd4da; z-index: 0; }
-  .map-hint { font-size: 13px; color: var(--soft); margin: 8px 22px 0; }
-  .leaflet-container { font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  .leaflet-control-layers { border:0 !important; border-radius: 12px !important; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.25) !important; }
-  .leaflet-bar { border:0 !important; border-radius: 12px !important; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.25) !important; }
-  details { margin-top: 26px; font-size: 13.5px; color: var(--soft); }
-  details summary { cursor: pointer; }
-  details li { margin: 6px 0; }
-  a { color: var(--accent); }
-  .faces { font-size: 13.5px; color: var(--soft); margin-top: 8px; }
-  .ftotal { margin: 14px 0 12px; padding: 16px 18px; border-radius: 18px; color:#fff; background: linear-gradient(135deg,#1f6feb 0%,#7a4dff 100%); box-shadow: 0 8px 22px rgba(31,111,235,.28); }
-  .ftotal .fbig { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-  .ftotal .fbig small { font-size: 17px; font-weight: 500; opacity: .85; letter-spacing: 0; margin-left: 6px; }
-  .ftotal .fsub { margin-top: 8px; font-size: 13.5px; opacity: .92; }
-  .flist { display:grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; margin-top: 12px; }
-  .fcard { position:relative; text-align:left; padding: 11px 12px 11px 16px; border-radius: 14px; border:1px solid var(--line); background: transparent; color: var(--soft); cursor:pointer; font: inherit; display:flex; flex-direction:column; gap:1px; overflow:hidden; opacity:.7; }
-  .fcard i { position:absolute; left:0; top:0; bottom:0; width:6px; background: var(--fc); }
-  .fcard b { font-size: 13px; color: var(--soft); font-weight:650; }
-  .fcard .fsq { font-size: 20px; font-weight: 700; letter-spacing:-0.02em; }
-  .fcard .fft { font-size: 12.5px; }
-  .fcard.on { opacity:1; color: var(--ink); border-color: var(--fc); box-shadow: inset 0 0 0 1px var(--fc); background: color-mix(in srgb, var(--fc) 10%, transparent); }
-  .fcard.on b { color: var(--fc); }
+  .chips button { font-size: 14px; font-weight: 600; padding: 9px 15px; border-radius: 9999px; border:1px solid var(--line); background: #fff; color: var(--ink); cursor:pointer; }
+  .chips button:hover { border-color: var(--ink); }
+  .chips button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
   .chips button:disabled { opacity:.4; cursor:default; }
+  .chips button.bchip { display:inline-flex; align-items:center; gap:6px; }
+  .chips button .bx { font-size: 16px; line-height: 1; opacity: .75; padding: 0 2px; }
+  .chips button.lot { border-style: dashed; border-color: var(--accent); color: var(--accent-ink); }
+  .note { margin-top: 22px; padding: 13px 16px; border-radius: 18px; font-size: 14px; background: var(--warnbg); color: var(--warn); }
+  .note.good { background: var(--subtle); border: 0; color: var(--soft); }
+  #r-svg svg { display:block; width:100%; height:auto; margin-top: 18px; color: var(--ink); }
+  #map-wrap { margin: 20px 0 0; width: 100%; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
+  #map { height: 320px; width: 100%; background: #e9ebee; z-index: 0; }
+  .map-hint { font-size: 13px; color: var(--soft); margin: 8px 4px 0; }
+  #map-wrap .map-hint { margin: 0; padding: 9px 14px; background: #fff; }
+  #map-wrap .map-hint:empty { display:none; }
+  .leaflet-container { font: 12px/1.4 var(--font); }
+  .leaflet-control-layers { border:0 !important; border-radius: 12px !important; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.2) !important; }
+  .leaflet-bar { border:0 !important; border-radius: 12px !important; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.2) !important; }
+  details { margin-top: 26px; font-size: 13.5px; color: var(--soft); }
+  details summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+  details li { margin: 6px 0; }
+  a { color: var(--accent-ink); }
+  .faces { font-size: 13.5px; color: var(--soft); margin-top: 8px; }
+  .ftotal { margin: 16px 0 12px; padding: 18px 20px; border-radius: 20px; color: var(--ink); background: var(--accent); }
+  .ftotal .fbig { font-size: 48px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+  .ftotal .fbig small { display:block; font-size: 15px; font-weight: 600; opacity: .8; letter-spacing: 0; margin: 8px 0 0; }
+  .ftotal .fsub { margin-top: 8px; font-size: 13.5px; opacity: .85; }
+  .flist { display:grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; margin-top: 12px; }
+  .fcard { position:relative; text-align:left; padding: 12px 12px 12px 18px; border-radius: 18px; border:1px solid var(--line); background: #fff; color: var(--soft); cursor:pointer; font: inherit; display:flex; flex-direction:column; gap:1px; overflow:hidden; opacity:.75; }
+  .fcard i { position:absolute; left:0; top:0; bottom:0; width:6px; background: var(--fc); }
+  .fcard b { font-size: 13px; color: var(--soft); font-weight:700; }
+  .fcard .fsq { font-size: 21px; font-weight: 700; letter-spacing:-0.03em; color: var(--ink); }
+  .fcard .fft { font-size: 12.5px; }
+  .fcard.on { opacity:1; color: var(--ink); border-color: var(--fc); box-shadow: inset 0 0 0 1px var(--fc); background: color-mix(in srgb, var(--fc) 8%, #fff); }
+  .fcard.on b { color: var(--fc); }
+  .fcard .fpl, .fcard .fedge { font-size: 11.5px; color: var(--soft); }
+  .fcard .fedge { line-height: 1.3; margin-top: 2px; }
+  .fcard .fpitch { align-self: flex-start; margin-top: 6px; font: inherit; font-size: 12px; font-weight: 650; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--fc); background: transparent; color: var(--fc); cursor: pointer; }
+  .fcard.open { outline: 2px solid var(--fc); outline-offset: 2px; }
+  .fcard .farr { cursor: pointer; }
   .facet-label { pointer-events:none; }
   .facet-label div { position:absolute; transform: translate(-50%,-50%); white-space:nowrap; text-align:center; color:#fff; font-size:12px; font-weight:650; line-height:1.2; text-shadow: 0 0 3px rgba(0,0,0,.95), 0 1px 2px rgba(0,0,0,.9); }
   .facet-label small { display:block; font-size:10.5px; font-weight:500; }
@@ -86,87 +106,138 @@
   .facet-label .farrow { margin:0 0 1px; vertical-align:middle; }
   .leaflet-container.splitting { cursor: crosshair; }
   .facet-poly { cursor: pointer; }
-  .bigsub b { color: var(--ink); font-weight: 650; }
-  .chips button.bchip { display:inline-flex; align-items:center; gap:6px; }
-  .chips button .bx { font-size: 16px; line-height: 1; opacity: .75; padding: 0 2px; }
-  .chips button.lot { border-style: dashed; border-color: var(--accent); color: var(--accent); }
   .frow { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
-  .inset { display:flex; align-items:center; gap:10px; font-size:14px; flex: 1 1 220px; }
+  .inset { display:flex; align-items:center; gap:10px; font-size:14px; flex: 1 1 220px; color: var(--soft); }
   .inset input { flex:1; accent-color: var(--accent); min-width: 110px; }
-  .inset b { font-weight:650; min-width: 44px; text-align:right; }
+  .inset b { font-weight:650; min-width: 44px; text-align:right; color: var(--ink); }
   .ftotal .fbld { margin-top: 12px; display:grid; gap: 4px; font-size: 13px; }
-  .ftotal .brow { display:grid; grid-template-columns: 1.3fr .9fr 1fr 1fr; gap: 6px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,.22); }
+  .ftotal .brow { display:grid; grid-template-columns: 1.3fr .9fr 1fr 1fr; gap: 6px; padding-top: 5px; border-top: 1px solid rgba(17,17,17,.22); }
   .ftotal .brow b { font-weight: 700; }
-  .ftotal .brow.tot { font-weight: 650; border-top-color: rgba(255,255,255,.5); }
-  .fcard .fpl, .fcard .fedge { font-size: 11.5px; color: var(--soft); }
-  .fcard .fedge { line-height: 1.3; margin-top: 2px; }
-  .fcard .fpitch { align-self: flex-start; margin-top: 6px; font: inherit; font-size: 12px; font-weight: 650; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--fc); background: transparent; color: var(--fc); cursor: pointer; }
-  .fcard.open { outline: 2px solid var(--fc); outline-offset: 2px; }
-  .fcard .farr { cursor: pointer; }
-  .fdetail { display:none; margin-top: 12px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); }
+  .ftotal .brow.tot { font-weight: 650; border-top-color: rgba(17,17,17,.5); }
+  .fdetail { display:none; margin-top: 12px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--line); background: var(--subtle); }
   .fdetail .dhead b { display:block; font-size: 16px; }
   .fdetail .dhead span { font-size: 13px; color: var(--soft); }
   .fdetail .dlab { font-size: 12.5px; color: var(--soft); margin: 12px 0 6px; }
   .fdetail .chips button { padding: 6px 11px; font-size: 13px; }
   .fdetail .dedges { font-size: 14px; }
-  .edge-label div { position:absolute; transform: translate(-50%,-50%); white-space:nowrap; background: rgba(0,0,0,.72); color:#fff; font-size: 11px; font-weight: 600; padding: 1px 5px; border-radius: 6px; }
-  .vtx { background:#fff; border: 3px solid #1f6feb; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.5); cursor: grab; }
+  .edge-label div { position:absolute; transform: translate(-50%,-50%); white-space:nowrap; background: rgba(17,17,17,.78); color:#fff; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 6px; }
+  .vtx { background:#fff; border: 3px solid var(--accent); border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.5); cursor: grab; }
   .vtx.on { background:#ffd23f; border-color:#ff5d73; }
-  .vtx.add { background: rgba(255,255,255,.85); border: 2px solid #1f6feb; color:#1f6feb; font: 700 13px/12px sans-serif; text-align:center; }
+  .vtx.add { background: rgba(255,255,255,.88); border: 2px solid var(--accent); color: var(--accent-ink); font: 700 13px/12px sans-serif; text-align:center; }
   .rdg { background:#c86bff; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 1px 5px rgba(0,0,0,.55); cursor: grab; }
+  @media (min-width: 900px) { main { max-width: 600px; padding-top: 56px; } h1 { font-size: 48px; } #map { height: 380px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  /* Measure B "Wizard" layout, styled in the Roofy Clean Slate look (Inter, white, black pill buttons, orange accent). */
+  body { padding: 0; }
+  main { max-width: 560px; padding-top: calc(16px + env(safe-area-inset-top)); }
+  .wz-top { display:flex; justify-content:space-between; align-items:center; min-height:40px; margin-bottom: 12px; }
+  .wz-top .back, .wz-top a.back { margin:0; cursor:pointer; font: inherit; font-size:14px; font-weight:600; }
+  .wz-prog { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin: 0 0 10px; }
+  .wz-prog i { height:5px; border-radius:3px; background:var(--line2); }
+  .wz-prog i.on { background:var(--ink); }
+  .wz-prog i.cur { background:var(--accent); }
+  .wz-label { font-size:12px; letter-spacing:.12em; font-weight:700; color:var(--soft2); margin-bottom: 18px; }
+  .wz-done { display:grid; gap:8px; margin-bottom: 22px; }
+  .wz-done:empty { display:none; }
+  .dcard { display:flex; gap:12px; align-items:center; background:var(--subtle); border-radius:18px; padding:10px 14px; }
+  .dcard .ck { width:26px; height:26px; border-radius:50%; background:var(--ink); color:#fff; display:grid; place-items:center; font-weight:800; font-size:13px; flex:none; }
+  .dcard small { display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--soft2); font-weight:700; }
+  .dcard b { font-size:15px; font-weight:650; }
+  h1.qh { font-size: 34px; line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; margin: 0 0 8px; }
+  .lead { color: var(--soft); margin: 0 0 18px; font-size: 16px; }
+  .wz-step { display:none; }
+  body[data-step="1"] #s1, body[data-step="2"] #s2h, body[data-step="2"] #s2f, body[data-step="3"] #s3, body[data-step="4"] #s4 { display:block; }
+  #result { display:none; margin:0; flex-direction:column; }
+  #s2h { order:0 } #map-wrap { order:1 } #s2f { order:2 } #s3 { order:3 } #s4 { order:4 }
+  #map-wrap { display:none; }
+  body[data-step="2"] #map-wrap, body[data-step="4"] #map-wrap { display:block; }
+  #s2f { margin-top: 16px; }
+  #s2f .go, #s3 .go { width:100%; }
+  .opts { display:grid; gap:10px; margin-bottom:14px; }
+  .opt { display:flex; align-items:center; gap:14px; text-align:left; font:inherit; color:var(--ink); background:#fff; border:1.5px solid var(--line); border-radius:20px; padding:14px 16px; cursor:pointer; min-height:72px; }
+  .opt span { flex:1 } .opt b { display:block; font-size:18px; font-weight:700; letter-spacing:-0.02em } .opt small { color:var(--soft); font-size:13.5px }
+  .opt .radio { width:22px; height:22px; border-radius:50%; border:2px solid var(--line); flex:none; }
+  .opt.on { border-color:var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .opt.on .radio { border:7px solid var(--accent); }
+  .opt svg { color:var(--ink); flex:none; }
+  .locked { margin-top:16px; border:1.5px dashed var(--line); border-radius:18px; padding:12px 16px; color:var(--soft); }
+  .locked b { display:block; font-size:14px; color:var(--ink) } .locked small { font-size:12.5px }
+  #status { margin-top: 14px; }
+  #s4 h1.qh { margin-top: 22px; }
+  .srow { margin-bottom: 4px; }
+  @media (min-width: 900px) { h1.qh { font-size: 42px; } main { padding-top: 36px; } }
+  /* Address autocomplete dropdown (Clean Slate). */
+  .ac-wrap { position: relative; }
+  .ac-box { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 1200; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 12px 32px rgba(0,0,0,.12); overflow: hidden; }
+  .ac-box[hidden] { display: none; }
+  .ac-ask { margin: 0; padding: 14px 18px 6px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+  .ac-ask[hidden] { display: none; }
+  #ac-list { list-style: none; margin: 0; padding: 6px; }
+  #ac-list li { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 56px; padding: 10px 14px; border-radius: 14px; cursor: pointer; }
+  #ac-list li + li { border-top: 1px solid var(--line2); border-radius: 0 0 14px 14px; }
+  #ac-list li b { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
+  #ac-list li small { font-size: 13.5px; color: var(--soft); }
+  #ac-list li:hover, #ac-list li.on { background: var(--accent-subtle); }
+  #ac-list li.on { box-shadow: inset 3px 0 0 var(--accent); }
 </style>
 </head>
-<body>
+<body data-step="1">
 <main>
-  <h1>Roof Measure</h1>
-  <p class="sub">We are using magic and memes to find out how many squares you need</p>
+<div class="wz-top" style="display:none"><button type="button" id="wz-back" class="back">‹ Back</button></div>
+<div class="wz-prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="wz-label" id="wz-label">STEP 1 OF 4 · ADDRESS</div>
+<div class="wz-done" id="wz-done"></div>
+<section class="wz-step" id="s1">
+  <h1 class="qh">What's the address?</h1>
+  <p class="lead">We'll find the roof for you. Pick your house from the list to confirm it.</p>
   <form id="form" class="field" action="./" method="get">
-    <input id="addr" name="a" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Enter a street address" enterkeyhint="go">
-    <button id="go" class="go" type="submit">Measure roof</button>
+    <input id="addr" name="a" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Enter a street address" enterkeyhint="go" aria-label="Street address">
+    <button id="go" class="go" type="submit">Find my roof</button>
   </form>
   <div id="status"><ul></ul></div>
   <div id="fail" class="note" role="alert"></div>
-  <section id="result">
-    <div class="addr" id="r-addr"></div>
-    <div class="big"><span id="r-sq">0</span><small>squares</small></div>
-    <div class="bigsub" id="r-sqsub"></div>
-    <div class="row">
-      <div><b id="r-sloped"></b><span>sloped sq ft</span></div>
-      <div><b id="r-plan"></b><span>plan sq ft</span></div>
-      <div><b id="r-pitch"></b><span id="r-pitchsrc">pitch</span></div>
-    </div>
-    <div class="faces" id="r-faces"></div>
-    <div id="map-wrap">
-      <div id="map" role="region" aria-label="Map of the measured house"></div>
-      <p class="map-hint" id="map-hint"></p>
-    </div>
-    <div class="label">Buildings</div>
-    <div class="chips" id="f-bld"></div>
-    <div class="label">Outline</div>
-    <div class="frow" id="f-outline"><label class="inset"><span>Eave inset</span><input id="f-inset" type="range" min="0" max="1.5" step="0.25" value="0" aria-label="Eave inset in feet"><b id="f-inset-v">0 ft</b></label><div class="chips" id="f-otools"></div></div>
-    <div class="label">Roof sections</div>
-    <div class="chips" id="f-tools"></div>
-    <div class="ftotal" id="f-total"><div class="fbig"><span id="f-total-sq">0.0</span><small>squares selected · before waste</small></div><div class="fsub" id="f-total-sub"></div><div class="fbld" id="f-total-bld"></div></div>
-    <div class="flist" id="f-list"></div>
-    <div class="fdetail" id="f-detail"></div>
-    <div class="map-hint" id="f-note" style="margin:10px 0 0">Tap a section on the map or below to select it. Sections use plan area × pitch factor.</div>
-    <div class="label">Waste</div>
-    <div class="chips" id="waste"></div>
-    <div class="label">Pitch</div>
-    <div class="chips" id="pitch"></div>
-    <div id="r-svg"></div>
-    <div class="note" id="r-note"></div>
-    <details>
-      <summary>Data sources and method</summary>
-      <ul id="r-src"></ul>
-      <p>Sloped area = plan area × √(1 + (rise/12)²), per roof face. Squares = sloped area × (1 + waste) ÷ 100. Footprints are traced roof outlines (usually including eaves). Confirm pitch on site before a bid.</p>
-    </details>
-  </section>
+</section>
+<section id="result">
+<div class="wz-step" id="s2h"><h1 class="qh">Is this your roof?</h1><p class="lead">Tap another building on the map if we picked the wrong one.</p></div>
+<div id="map-wrap"><div id="map" role="region" aria-label="Map of the measured house"></div><p class="map-hint" id="map-hint"></p></div>
+<div class="wz-step" id="s2f"><button type="button" class="go" id="wz-yes">Yes, that's my roof</button></div>
+<section class="wz-step" id="s3"><h1 class="qh">How steep is your roof?</h1><p class="lead">Not sure? Pick the closest. We can check it later.</p>
+<div class="opts" id="wz-opts">
+<button type="button" class="opt" data-v="3"><svg viewBox="0 0 80 40" width="70" height="36" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M4 30 40 16 76 30"/><path d="M12 30v6h56v-6"/></svg><span><b>Low</b><small>3/12 · barely a slope</small></span><i class="radio"></i></button>
+<button type="button" class="opt on" data-v="6"><svg viewBox="0 0 80 40" width="70" height="36" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M4 32 40 8 76 32"/><path d="M12 32v4h56v-4"/></svg><span><b>Medium</b><small>6/12 · most homes</small></span><i class="radio"></i></button>
+<button type="button" class="opt" data-v="9"><svg viewBox="0 0 80 40" width="70" height="36" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M10 38 40 2 70 38z"/></svg><span><b>Steep</b><small>9/12 · hard to walk on</small></span><i class="radio"></i></button>
+</div>
+<button type="button" class="go" id="wz-cont">Continue</button>
+<div class="locked"><b>Step 4 · Squares and sections</b><small>Unlocks after pitch</small></div>
+</section>
+<section class="wz-step" id="s4"><h1 class="qh">Your squares</h1>
+<div class="srow"><span class="addr" id="r-addr"></span></div>
+<div class="big"><span id="r-sq">0</span><small>squares</small></div><div class="bigsub" id="r-sqsub"></div>
+<div class="row stats"><div><b id="r-sloped"></b><span>sloped sq ft</span></div><div><b id="r-plan"></b><span>plan sq ft</span></div><div><b id="r-pitch"></b><span id="r-pitchsrc">pitch</span></div></div><div class="faces" id="r-faces"></div>
+<div class="tools" id="tools">
+<div class="label">Buildings</div><div class="chips" id="f-bld"></div>
+<div class="label">Outline</div>
+<div class="frow" id="f-outline"><label class="inset"><span>Eave inset</span><input id="f-inset" type="range" min="0" max="1.5" step="0.25" value="0" aria-label="Eave inset in feet"><b id="f-inset-v">0 ft</b></label><div class="chips" id="f-otools"></div></div>
+<div class="label">Roof sections</div><div class="chips" id="f-tools"></div>
+<div class="ftotal" id="f-total"><div class="fbig"><span id="f-total-sq">0.0</span><small>squares selected · before waste</small></div><div class="fsub" id="f-total-sub"></div><div class="fbld" id="f-total-bld"></div></div>
+<div class="flist" id="f-list"></div>
+<div class="fdetail" id="f-detail"></div>
+<div class="map-hint" id="f-note" style="margin:10px 0 0">Tap a section on the map or below to select it. Sections use plan area × pitch factor.</div>
+<div class="label">Waste</div><div class="chips" id="waste"></div>
+<div class="label">Pitch</div><div class="chips" id="pitch"></div>
+<div id="r-svg"></div>
+<div class="note" id="r-note"></div>
+<details><summary>Available data and method</summary><ul id="r-src"></ul>
+<p>Sloped area = plan area × √(1 + (rise/12)²), per roof face. Squares = sloped area × (1 + waste) ÷ 100. Footprints are traced roof outlines (usually including eaves). Confirm pitch on site before a bid.</p></details>
+</div>
+</section>
+</section>
 </main>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=20261125c">
 <script src="vendor/leaflet/leaflet.js?v=20261125c"></script>
 <script src="vendor/pmtiles.js?v=20261125c"></script>
 <script src="vendor/laz-perf.js?v=20261125c"></script>
-<script src="app.js?v=261204wp8c"></script>
+<script src="app.js?v=261208wiz1"></script>
+<script src="wizard.js?v=261208wiz1"></script>
 </body>
 </html>
